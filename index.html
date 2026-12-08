@@ -234,10 +234,10 @@ footer{padding:26px 0 calc(26px + env(safe-area-inset-bottom,0));border-top:1px 
 
   function refresh(){
     if(!iso)return;
-    var today=iso===now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+    var n=new Date(),today=iso===n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate());
     function paint(){
       btns.forEach(function(b){
-        var h=b.textContent,past=today&&(+h.slice(0,2)*60<=now.getHours()*60+now.getMinutes());
+        var h=b.textContent,past=today&&(+h.slice(0,2)*60<=n.getHours()*60+n.getMinutes());
         b.disabled=busy.indexOf(h)>-1||past;
         if(b.disabled&&time===h){time=null;b.setAttribute('aria-pressed','false')}
       });
@@ -263,6 +263,10 @@ footer{padding:26px 0 calc(26px + env(safe-area-inset-bottom,0));border-top:1px 
   }
   svc.onchange=refresh;
   daysEl.querySelector('.chip').click();
+  // обновляем занятые и прошедшие часы, если страница долго открыта
+  function tick(){if(new Date().getDate()!==now.getDate()){location.reload();return}refresh()}
+  setInterval(function(){if(document.visibilityState==='visible')tick()},60000);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')tick()});
 
   f.addEventListener('submit',function(e){
     e.preventDefault();
