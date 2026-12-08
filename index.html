@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>papa barbershop — Мухиддин, персональный барбер</title>
+<meta name="description" content="Один мастер, один клиент, без спешки. Выберите время и запишитесь за 20 секунд.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e1a15'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='%23c79a58' font-family='Georgia' font-style='italic'>p</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500;1,600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e1a15; --ink2:#14241d; --line:rgba(239,232,216,.14);
+  --ivory:#efe8d8; --paper:#f6f1e4; --text:#efe8d8; --muted:#aab5ac;
+  --brass:#c79a58; --brass-d:#8a6528; --dark:#17201b;
+  --serif:"Cormorant","Cormorant Garamond",Georgia,serif;
+  --sans:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --pad:clamp(20px,5vw,80px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--ink);color:var(--text);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(14,26,21,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.logo b{font:600 2.1rem/1 var(--serif);letter-spacing:.01em}
+.logo span{font-size:.7rem;letter-spacing:.34em;color:var(--brass);margin-top:5px}
+nav{display:flex;align-items:center;gap:34px}
+nav a.l{text-decoration:none;font-size:.95rem;color:var(--muted);transition:color .2s}
+nav a.l:hover{color:var(--ivory)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border:1px solid var(--brass);background:transparent;color:var(--brass);font:500 1rem var(--sans);text-decoration:none;border-radius:999px;transition:background .25s,color .25s,transform .25s}
+.btn.fill{background:var(--brass);color:#1a1409;font-weight:600}
+.btn.fill:hover{background:#d8ac68}
+.btn:not(.fill):hover{background:rgba(199,154,88,.12)}
+.btn:active{transform:scale(.98)}
+
+/* hero */
+.hero{padding:clamp(40px,8vh,96px) 0 clamp(56px,9vh,110px);position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 85% 20%,rgba(199,154,88,.13),transparent 70%);pointer-events:none}
+.hero-grid{display:grid;gap:48px;align-items:center;position:relative}
+@media(min-width:980px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:72px}}
+h1{font:500 clamp(3rem,9vw,7.4rem)/.92 var(--serif);letter-spacing:-.015em}
+h1 em{display:block;font-style:italic;font-weight:500;color:var(--brass);padding-left:.55em}
+.lead{max-width:30ch;margin-top:clamp(24px,4vh,40px);font-size:clamp(1.1rem,2vw,1.3rem);color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:32px;font-size:.95rem;color:var(--muted)}
+.meta strong{color:var(--ivory);font-weight:500}
+.hero-in>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-in>*:nth-child(2){animation-delay:.12s}
+.hero-in>*:nth-child(3){animation-delay:.24s}
+.book{animation:rise .9s .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* booking card */
+.book{background:var(--paper);color:var(--dark);border-radius:20px;padding:clamp(22px,3vw,34px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.book h2{font:600 1.9rem/1.1 var(--serif);margin-bottom:4px}
+.book .sub{font-size:.92rem;color:#5b655e;margin-bottom:22px}
+.lab{display:block;font:600 .85rem var(--sans);color:#4a544d;margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #cdc4ac;background:transparent;border-radius:12px;padding:9px 14px;min-height:44px;font-size:.95rem;color:var(--dark);transition:all .2s;text-align:center;line-height:1.2}
+.chip small{display:block;font-size:.72rem;color:#6a736c}
+.chip:disabled{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+.chip:hover:not(:disabled){border-color:var(--brass-d)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.chip[aria-pressed=true] small{color:#b8c2ba}
+.book .fld,.book select{width:100%;min-height:50px;padding:0 14px;border:1px solid #cdc4ac;border-radius:12px;background:#fff9;font:inherit;color:var(--dark)}
+.book .msg{margin-top:12px;font-size:.9rem;text-align:center;color:#7a2d1f;min-height:1.2em}
+.book .ok{text-align:center;padding:24px 0}.book .ok b{display:block;font:600 1.9rem/1.1 var(--serif);margin-bottom:10px}
+.book .go{width:100%;margin-top:24px;background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.book .go:hover{background:var(--ink2)}
+.book .note{margin-top:12px;font-size:.85rem;color:#5b655e;text-align:center}
+
+/* sections */
+section{padding:clamp(64px,10vw,130px) 0}
+h2.t{font:500 clamp(2.2rem,5vw,4rem)/1 var(--serif);letter-spacing:-.01em}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(32px,5vw,64px)}
+.head p{max-width:36ch;color:var(--muted)}
+
+/* services: light */
+.light{background:var(--paper);color:var(--dark)}
+.light .head p{color:#5b655e}
+.svc{list-style:none;padding:0;border-top:1px solid rgba(23,32,27,.2)}
+.svc li{display:grid;grid-template-columns:1fr auto;gap:6px 28px;align-items:baseline;padding:clamp(22px,3vw,34px) 0;border-bottom:1px solid rgba(23,32,27,.2);transition:padding .35s}
+.svc li:hover{padding-left:14px}
+.svc h3{font:500 clamp(1.5rem,3vw,2.3rem)/1.1 var(--serif)}
+.svc p{grid-column:1;color:#5b655e;font-size:.97rem;max-width:52ch}
+.svc .sum{grid-row:1/3;grid-column:2;text-align:right;font:500 clamp(1.5rem,3vw,2.2rem) var(--serif);color:var(--brass-d);white-space:nowrap}
+.svc .sum small{display:block;font:400 .8rem var(--sans);color:#6a736c}
+
+/* about */
+.about{display:grid;gap:48px}
+@media(min-width:900px){.about{grid-template-columns:1fr 1fr;gap:96px;align-items:start}}
+.about p{color:var(--muted);max-width:50ch;font-size:1.1rem}
+.about p+p{margin-top:1.1em}
+.vals{border-top:1px solid var(--line)}
+.vals div{padding:24px 0;border-bottom:1px solid var(--line)}
+.vals h3{font:500 1.7rem/1.1 var(--serif);color:var(--ivory)}
+.vals p{margin-top:6px;font-size:1rem}
+
+/* contacts */
+.contacts{background:var(--ink2);border-top:1px solid var(--line)}
+.rows{display:grid;gap:32px;margin:clamp(32px,5vw,56px) 0 40px}
+@media(min-width:760px){.rows{grid-template-columns:repeat(2,1fr)}}
+.rows h3{font:500 .9rem var(--sans);color:var(--brass);margin-bottom:8px}
+.rows p,.rows a{font:500 clamp(1.5rem,2.6vw,2rem)/1.2 var(--serif);text-decoration:none}
+.rows a:hover{color:var(--brass)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+footer{padding:26px 0 calc(26px + env(safe-area-inset-bottom,0));border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+
+@media(max-width:720px){
+  nav a.l{display:none}
+  .btn{padding:0 22px}
+  .acts .btn{width:100%}
+  .svc li{grid-template-columns:1fr}
+  .svc .sum{grid-row:auto;grid-column:1;text-align:left}
+  h1 em{padding-left:.3em}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-in>*,.book{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="papa barbershop"><b>papa</b><span>BARBERSHOP</span></a>
+    <nav>
+      <a class="l" href="#uslugi">Услуги</a>
+      <a class="l" href="#o-sebe">О себе</a>
+      <a class="l" href="#kontakty">Контакты</a>
+      <a class="btn fill" href="tel:+998507583582">Позвонить</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div class="hero-in">
+        <h1>Стрижка <em>с характером</em></h1>
+        <p class="lead">Персональный барбер. Один мастер, один клиент, без спешки.</p>
+        <div class="meta"><span><strong>Ежедневно</strong> 10:00–22:00</span><span><strong>Без выходных</strong></span></div>
+      </div>
+
+      <div class="book" id="zapis">
+        <h2>Запись по времени</h2>
+        <p class="sub">Выберите удобное время, мастер подтвердит запись.</p>
+        <form id="f" novalidate>
+          <p hidden><label>Не заполняйте: <input name="website" tabindex="-1" autocomplete="off"></label></p>
+          <label class="lab" for="svc">Услуга</label>
+          <select id="svc" name="service"></select>
+          <span class="lab">День</span>
+          <div class="chips" id="days"></div>
+          <span class="lab">Время</span>
+          <div class="chips" id="times"></div>
+          <label class="lab" for="nm">Имя</label>
+          <input class="fld" id="nm" name="name" required autocomplete="name">
+          <label class="lab" for="ph">Телефон</label>
+          <input class="fld" id="ph" name="phone" type="tel" required autocomplete="tel" placeholder="+998">
+          <button class="btn fill go" id="go" type="submit">Записаться</button>
+          <p class="msg" id="msg" role="status"></p>
+        </form>
+        <p class="note">Или <a href="tel:+998507583582">позвоните</a>: +998 50 758 35 82</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="uslugi" class="light">
+    <div class="wrap">
+      <div class="head"><h2 class="t">Услуги</h2><p>Каждая услуга включает консультацию, мытьё головы и укладку.</p></div>
+      <ul class="svc">
+        <li><h3>Мужская стрижка</h3><p>Ножницы или машинка, подбор формы под тип волос.</p><div class="sum">60 мин</div></li>
+        <li><h3>Стрижка + борода</h3><p>Полный образ за один визит.</p><div class="sum">90 мин</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="o-sebe">
+    <div class="wrap about">
+      <div>
+        <h2 class="t" style="margin-bottom:32px">О себе</h2>
+        <p>Меня зовут Мухиддин. Я работаю один и принимаю по записи, поэтому всё время визита — ваше. Никаких очередей и параллельных клиентов.</p>
+        <p>Подбираю стрижку по форме головы, густоте и тому, как вы живёте: что можно уложить за три минуты утром, а что требует ухода.</p>
+      </div>
+      <div class="vals">
+        <div><h3>Один клиент за раз</h3><p>Всё время смены принадлежит вам.</p></div>
+        <div><h3>Приходите к назначенной минуте</h3><p>Очередей и ожидания нет.</p></div>
+        <div><h3>Чистый инструмент</h3><p>Новое лезвие и обработанные насадки на каждого клиента.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakty" class="contacts">
+    <div class="wrap">
+      <h2 class="t">Контакты</h2>
+      <div class="rows">
+        <div><h3>Телефон</h3><a href="tel:+998507583582">+998 50 758 35 82</a></div>
+        <div><h3>Часы работы</h3><p>Ежедневно, 10:00–22:00<br>Без выходных</p></div>
+      </div>
+      <div class="acts">
+        <a class="btn fill" href="#zapis">Выбрать время</a>
+        <a class="btn" href="tel:+998507583582">Позвонить</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 papa barbershop · мастер Мухиддин</div></footer>
+
+<script>
+(function(){
+  var services={'Мужская стрижка':'60 мин','Стрижка + борода':'90 мин'};
+  var svc=document.getElementById('svc'),daysEl=document.getElementById('days'),timesEl=document.getElementById('times');
+  var f=document.getElementById('f'),msg=document.getElementById('msg'),go=document.getElementById('go');
+  var iso=null,label=null,time=null,busy=[],btns=[];
+  var API='https://script.google.com/macros/s/AKfycbz5qR7IDnFqBam4DcEMKYAlXUNFfPCvOr67XPQJwRG_vX0bCOpfEtYaF7enL877-HNojg/exec';   // адрес веб-приложения Google Apps Script
+  function call(p){return fetch(API+'?'+new URLSearchParams(p)).then(function(r){return r.json()})}
+  for(var k in services){var o=document.createElement('option');o.value=k;o.textContent=k+' — '+services[k];svc.appendChild(o)}
+
+  function pick(group,btn){group.querySelectorAll('.chip').forEach(function(b){b.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true')}
+  function pad(n){return (n<10?'0':'')+n}
+  var wd=new Intl.DateTimeFormat('ru-RU',{weekday:'short'}),dm=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long'});
+  var now=new Date();
+
+  function refresh(){
+    if(!iso)return;
+    var today=iso===now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+    function paint(){
+      btns.forEach(function(b){
+        var h=b.textContent,past=today&&(+h.slice(0,2)*60<=now.getHours()*60+now.getMinutes());
+        b.disabled=busy.indexOf(h)>-1||past;
+        if(b.disabled&&time===h){time=null;b.setAttribute('aria-pressed','false')}
+      });
+    }
+    call({action:'slots',date:iso,service:svc.value})
+      .then(function(d){busy=d.busy||[];paint()}).catch(function(){busy=[];paint()});
+  }
+
+  for(var i=0;i<6;i++){
+    (function(d,i){
+      var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed','false');
+      var l=i===0?'Сегодня':i===1?'Завтра':wd.format(d);
+      b.innerHTML=l+'<small>'+dm.format(d)+'</small>';
+      b.onclick=function(){pick(daysEl,b);iso=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());label=dm.format(d);refresh()};
+      daysEl.appendChild(b);
+    })(new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),i);
+  }
+  for(var h=10;h<22;h++){
+    (function(t){
+      var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed','false');b.textContent=t;
+      b.onclick=function(){pick(timesEl,b);time=t};timesEl.appendChild(b);btns.push(b);
+    })(pad(h)+':00');
+  }
+  svc.onchange=refresh;
+  daysEl.querySelector('.chip').click();
+
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('nm').value.trim(),phone=document.getElementById('ph').value.trim();
+    if(!time){msg.textContent='Выберите время.';return}
+    if(!name||phone.replace(/\D/g,'').length<9){msg.textContent='Укажите имя и номер телефона.';return}
+    go.disabled=true;go.textContent='Отправляем…';msg.textContent='';
+    call({action:'book',name:name,phone:phone,service:svc.value,date:iso,time:time,website:f.elements.website.value}).then(function(d){return {ok:!!d.ok,d:d}})
+    .then(function(x){
+      if(x.ok){f.innerHTML='<div class="ok"><b>Заявка отправлена</b>'+name.replace(/[<>&]/g,'')+', ждём вас '+label+' в '+time+'.<br>Мухиддин свяжется с вами для подтверждения.</div>';return}
+      go.disabled=false;go.textContent='Записаться';msg.textContent=x.d.error||'Не удалось отправить.';
+      refresh();
+    }).catch(function(){go.disabled=false;go.textContent='Записаться';msg.textContent='Нет связи. Позвоните: +998 50 758 35 82'});
+  });
+})();
+</script>
+</body>
+</html>
